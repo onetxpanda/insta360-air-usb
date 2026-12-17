@@ -1,0 +1,11 @@
+build/
+.cache/
+*.o
+*.a
+*.so
+*.dylib
+*.pgm
+*.ppm
+*.jpg
+*.mp4
+*.h264

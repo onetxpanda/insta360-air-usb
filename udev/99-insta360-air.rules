@@ -1,0 +1,13 @@
+# Linux udev rules for Arashi Vision Insta360 Air USB 360 Camera
+# Copy to /etc/udev/rules.d/99-insta360-air.rules and run:
+#   sudo udevadm control --reload-rules && sudo udevadm trigger
+
+# 1. Standard UVC Composite Mode (2e1a:1000)
+SUBSYSTEMS=="usb", ENV{DEVTYPE}=="usb_device", ATTRS{idVendor}=="2e1a", ATTRS{idProduct}=="1000", MODE="0666", TAG+="uaccess"
+KERNEL=="video[0-9]*", SUBSYSTEM=="video4linux", ATTR{index}=="0", ATTRS{idVendor}=="2e1a", ATTRS{idProduct}=="1000", MODE="0666", SYMLINK+="insta360_air"
+
+# 2. Ambarella Simple Vendor Class Mode (4255:1234)
+SUBSYSTEMS=="usb", ENV{DEVTYPE}=="usb_device", ATTRS{idVendor}=="4255", ATTRS{idProduct}=="1234", MODE="0666", TAG+="uaccess"
+
+# 3. Ambarella Mass Storage Class (MSC) Mode (070a:4026)
+SUBSYSTEMS=="usb", ENV{DEVTYPE}=="usb_device", ATTRS{idVendor}=="070a", ATTRS{idProduct}=="4026", MODE="0666", TAG+="uaccess"
